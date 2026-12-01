@@ -37,7 +37,9 @@ A daily GitHub Action (`dependency_canary.yml`) installs the latest dependencies
 
 - `GEMINI_API_KEY` — required; without it, `/api/analyze/start` and other AI endpoints return an explicit "no key configured" error.
 - `GEMINI_MAIN_MODEL` (default `gemini-3.8-flash`; the 2.5 models are deprecated and auto-routed by Google from 2026-12-01), `GEMINI_FAST_MODEL` (`gemini-3.8-flash`), `GEMINI_LIGHT_MODEL` (`gemini-3.5-flash-lite`, used only for the short keyword/law-name/고시-name extraction calls), `GEMINI_MAIN_FALLBACKS`, `CITATION_VERIFY_MODE` (`off` default | `pro` | `flash`) — optional Gemini switches, see `gemini_client.py` and `backend/docs/운영안내.md`.
-- `VWORLD_API_KEY`, `LAW_API_KEY` — optional; `app.py` falls back to base64-decoded hardcoded defaults (`_V`, `_L` constants near the top of `app.py`) if these are unset, so the app functions without them being set explicitly.
+- `VWORLD_API_KEY` — **required, no default in code** (2026-12-02: the embedded development key had expired on 2026-11-20 and parcel verification silently broke for 12 days; keys no longer live in source). Both the server and the browser (via `GET /api/client_config`) read it from this variable. VWorld 개발키 expire every 6 months — see `backend/docs/운영안내.md` §16.
+- `LAW_API_KEY` / `MOLEG_API_KEY` — optional; 법제처 OC (an ID, not a secret) falls back to a code default (`_L` in `app.py`, `moleg_mcp.py`).
+- `PPS_BID_API_KEY` — 공공데이터포털 key for 나라장터 (낙찰가 예측, 진행 중 입찰공고); one key per account, reissue at 마이페이지 → 인증키 발급현황 (see §16).
 
 The root-level `.env` (used only by `backend/kcsc_pipeline.py`, `backend/kcsc_ingestion.py`, `backend/init_vectordb.py` when run from repo root) additionally needs `KCSC_API_KEY`.
 
